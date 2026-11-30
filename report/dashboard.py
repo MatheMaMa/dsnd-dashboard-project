@@ -41,7 +41,7 @@ class ReportDropdown(Dropdown):
     # Overwrite the `component_data` method
     # Ensure the method uses the same parameters
     # as the parent class method
-    def component_data(self, model):
+    def component_data(self, entity_id, model):
         # Using the model argument
         # call the employee_events method
         # that returns the user-type's
@@ -117,8 +117,8 @@ class LineChart(MatplotlibViz):
         # to inspect the supported keyword arguments
         self.set_axis_styling(
             ax,
-            border_color="black",
-            font_color="black"
+            bordercolor="black",
+            fontcolor="black"
         )
 
         # Set title and labels for x and y axis
@@ -182,8 +182,8 @@ class BarChart(MatplotlibViz):
         # method
         self.set_axis_styling(
             ax,
-            border_color="black",
-            font_color="black"
+            bordercolor="black",
+            fontcolor="black"
         )
 
 
@@ -221,14 +221,14 @@ class NotesTable(DataTable):
 class DashboardFilters(FormGroup):
 
     id = "top-filters"
-    action = "/update_data"
+    action = "/proxy/5001/update_data"
     method = "POST"
 
     children = [
         Radio(
             values=["Employee", "Team"],
             name='profile_type',
-            hx_get='/update_dropdown',
+            hx_get='/proxy/5001/update_dropdown',
             hx_target='#selector'
             ),
         ReportDropdown(
