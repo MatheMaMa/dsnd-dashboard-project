@@ -12,7 +12,7 @@ class FormGroup(CombinedComponent):
 
     def call_children(self, userid, model):
         children = super().call_children(userid, model)
-        children.append(Button(self.button_label))
+        children.append(Button(self.button_label, type="submit"))
 
         return children
 
